@@ -6,6 +6,8 @@ Plataforma completa de delivery para um estabelecimento (restaurante, lanchonete
 
 [![Verificações](https://github.com/RaySousa99/deliveryhub/actions/workflows/checks.yml/badge.svg)](https://github.com/RaySousa99/deliveryhub/actions/workflows/checks.yml)
 
+![Capa do DeliveryHub](docs/img/capa.webp)
+
 ## Funcionalidades
 
 ### Loja (cliente)
