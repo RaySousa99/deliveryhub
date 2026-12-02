@@ -1,0 +1,5 @@
+-r base.txt
+
+gunicorn>=26.2,<27
+uvicorn[standard]>=0.54,<0.55
+whitenoise>=6.12,<7

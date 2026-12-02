@@ -1,0 +1,32 @@
+{$DELIVERYHUB_DOMAIN} {
+    encode zstd gzip
+    # route preserva a ordem: bloqueios antes de servir arquivos.
+    route {
+        @instalador path /instalar /instalar/*
+        respond @instalador "Instalacao concluida. Acesse /admin/login." 410
+        @privado path /media/backups/* /media/despesas/* /private/* /private-documents/* /.env*
+        respond @privado 404
+        handle /api/* {
+            request_body {
+                max_size 251MB
+            }
+            reverse_proxy 127.0.0.1:8000 {
+                # O cliente não pode forjar a origem HTTPS aceita pelo Django.
+                header_up X-Forwarded-Proto {scheme}
+                header_up X-Forwarded-For {remote_host}
+            }
+        }
+        handle_path /media/* {
+            root * /opt/deliveryhub/backend/media
+            header X-Content-Type-Options nosniff
+            file_server
+        }
+        handle_path /static/* {
+            root * /opt/deliveryhub/backend/staticfiles
+            file_server
+        }
+        handle {
+            reverse_proxy 127.0.0.1:3000
+        }
+    }
+}

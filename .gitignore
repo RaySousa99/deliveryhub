@@ -1,0 +1,42 @@
+# Segredos e configurações locais
+.env
+.env.*
+!.env.example
+*.local.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Django: arquivos gerados em execução
+backend/media/
+backend/private/
+backend/backups/
+backend/staticfiles/
+*.sqlite3
+*.log
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+*.tsbuildinfo
+
+# Pacotes gerados
+dist/
+*.zip
+*.rar
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

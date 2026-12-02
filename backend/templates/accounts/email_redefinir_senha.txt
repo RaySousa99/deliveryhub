@@ -1,0 +1,15 @@
+{{ empresa }} | Recuperar senha{% if administrador %} do administrador{% endif %}
+
+Olá, {{ nome }}!
+
+{% if administrador %}Recebemos uma solicitação para redefinir a senha do seu acesso ao painel administrativo de {{ empresa }}.{% else %}Recebemos uma solicitação para redefinir a senha da sua conta em {{ empresa }}.{% endif %}
+Para criar uma nova senha, acesse:
+{{ link }}
+
+O link expira em {{ minutos }} minutos e só pode ser usado uma vez.
+Se você não solicitou esta alteração, ignore esta mensagem. Sua senha continua a mesma.
+
+{% if contato %}Precisa de ajuda? {{ contato }}
+{% endif %}
+{{ empresa }}
+{% if administrador %}Painel administrativo{% else %}Conta do cliente{% endif %}

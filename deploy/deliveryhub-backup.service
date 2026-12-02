@@ -1,0 +1,19 @@
+[Unit]
+Description=DeliveryHub agendador de backups
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+User=deliveryhub
+Group=deliveryhub
+WorkingDirectory=/opt/deliveryhub/backend
+EnvironmentFile=/opt/deliveryhub/.env.production
+ExecStart=/opt/deliveryhub/backend/.venv/bin/python manage.py agendar_backups
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

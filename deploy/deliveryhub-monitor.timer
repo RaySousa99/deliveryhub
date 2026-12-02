@@ -1,0 +1,10 @@
+[Unit]
+Description=Verificacao operacional do DeliveryHub a cada cinco minutos
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=5min
+Unit=deliveryhub-monitor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeliveryHub · Leia-me primeiro</title>
+<style>
+:root{color-scheme:light;--ink:#18243b;--muted:#56657c;--blue:#075db5;--line:#dce4ed;--bg:#f3f6fa}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI",Arial,sans-serif}a{color:var(--blue);text-underline-offset:3px}header{background:#10243e;color:white;padding:52px max(24px,calc((100vw - 1120px)/2)) 40px}.tag{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#9bdaf5}h1{font-size:clamp(32px,5vw,52px);line-height:1.12;max-width:800px;margin:14px 0 18px;letter-spacing:-.03em}header p{color:#c8d9ea;max-width:760px}.pill{display:inline-block;border:1px solid #43607d;border-radius:40px;padding:5px 13px;margin:5px 6px 0 0;font-size:13px}main{max-width:1168px;margin:auto;padding:28px 24px 60px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:30px}nav{position:sticky;top:20px;align-self:start;background:white;border:1px solid var(--line);border-radius:14px;padding:18px;max-height:calc(100vh - 40px);overflow:auto}nav a{display:block;padding:6px 0;font-size:14px;text-decoration:none}nav strong{font-size:14px}article{min-width:0}section{background:white;padding:30px;border:1px solid var(--line);border-radius:16px;margin-bottom:22px;overflow-wrap:anywhere}.eyebrow{color:var(--blue);font-size:12px;font-weight:700;letter-spacing:.08em}h2{margin:7px 0 18px;font-size:26px;line-height:1.25}h3{margin:25px 0 8px;font-size:19px}p{margin:12px 0}li{margin:8px 0}.note,.warn,.success{padding:14px 18px;border-radius:9px;border-left:4px solid #1683bc;background:#eef7fd;margin:18px 0;font-size:14px}.warn{border-color:#bd7711;background:#fff7e6}.success{border-color:#25815d;background:#edf9f3}code{font:13px/1.65 Consolas,"Courier New",monospace}p code,li code,td code{background:#eef2f7;padding:2px 5px;border-radius:4px}.code{position:relative;margin:14px 0;background:#102035;border-radius:10px;overflow:hidden}.code pre{color:#e8f2ff;margin:0;padding:46px 18px 18px;overflow:auto;white-space:pre;tab-size:2}.copy{position:absolute;right:9px;top:8px;background:#243c57;border:1px solid #536981;color:white;border-radius:5px;padding:4px 10px;cursor:pointer}button.action{border:0;background:#075db5;color:white;padding:10px 15px;border-radius:8px;cursor:pointer;font:inherit}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f5f8fc}.table{overflow-x:auto}.diagram{width:100%;height:auto;margin:12px 0}details{border-bottom:1px solid var(--line);padding:13px 0}summary{font-weight:600;cursor:pointer}.check{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.check input{margin-right:10px;width:18px;height:18px;vertical-align:middle}.path{font-family:Consolas,monospace;background:#eff4fa;padding:13px;border-radius:9px;font-size:13px;white-space:pre-wrap}footer{font-size:13px;color:var(--muted);padding:12px 0}#copy-status{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#16344c;color:white;padding:8px 16px;border-radius:8px;pointer-events:none;opacity:0}#copy-status.show{opacity:1}@media(max-width:850px){main{grid-template-columns:1fr;padding:20px 14px;gap:18px}nav{position:static;max-height:none;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}nav strong{grid-column:1/-1}section{padding:23px 18px}header{padding:34px 22px}h2{font-size:23px}}@media print{body{background:white;font-size:11pt}header{background:white;color:#18243b;padding:0 0 20px}header p{color:#18243b}nav,.copy,.action,#copy-status{display:none}main{display:block;padding:0}section{border:0;border-bottom:1px solid #ccc;border-radius:0;padding:16px 0}.code{background:#f1f3f5}.code pre{color:#18243b;white-space:pre-wrap;padding:12px}a{color:#18243b}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div class="tag">DeliveryHub · Instalação e hospedagem</div><h1>Da pasta do projeto<br>à sua loja online.</h1><p>Configure, instale e mantenha o sistema. Siga as etapas na ordem e faça a conferência final antes de receber pedidos.</p><span class="pill">Sem Docker</span><span class="pill">Manual offline</span><span class="pill">Ubuntu 24.04 LTS + Windows local</span></header>
+<main><nav aria-label="Índice"><strong>Seu caminho de instalação</strong>
+<a href="#inicio">1. Antes de começar</a><a href="#arquivo">2. Arquivo de configuração</a><a href="#dns">3. Domínio e acesso</a><a href="#servidor">4. Preparar a VPS</a><a href="#arquivos">5. Enviar o projeto</a><a href="#banco">6. Criar o banco</a><a href="#config">7. Preencher os dados</a><a href="#instalar">8. Instalar o sistema</a><a href="#servicos">9. Ligar os serviços</a><a href="#https">10. Publicar com HTTPS</a><a href="#painel">11. Configurar a loja</a><a href="#migracao">12. Transferir uma loja</a><a href="#backup">13. Backups e manutenção</a><a href="#windows">14. Windows local</a><a href="#erros">15. Resolver problemas</a><a href="#final">16. Conferência final</a>
+</nav><article>
+<section id="inicio"><div class="eyebrow">ETAPA 01</div><h2>Quem faz o quê?</h2>
+<p>O cliente pode contratar e pagar o domínio e a hospedagem. A instalação e a manutenção podem ser feitas pelo cliente, pelo técnico da hospedagem ou por você, conforme o que ficou combinado na venda.</p>
+<div class="table"><table><tr><th>Responsável</th><th>O que providenciar</th></tr><tr><td>Cliente</td><td>Domínio, VPS, acesso SSH, renovação dos serviços e conta de e-mail da empresa.</td></tr><tr><td>Instalador</td><td>Preencher a configuração, instalar dependências, publicar com HTTPS e conferir os fluxos.</td></tr><tr><td>Manutenção</td><td>Acompanhar alertas, atualizar o servidor, conferir cópias externas e testar restauração.</td></tr></table></div>
+<p>Este roteiro usa <strong>uma VPS Linux Ubuntu 24.04 LTS</strong>, com acesso administrativo via <code>sudo</code>. Uma hospedagem que só aceita PHP ou arquivos estáticos não executa este conjunto de serviços.</p>
+<p>Para orçamento inicial, aproximadamente 2 CPUs, 4 GB de RAM e SSD com espaço para dados e backups são um ponto de partida de planejamento, não uma capacidade comprovada. O build e o movimento real podem exigir mais recursos.</p>
+<svg class="diagram" viewBox="0 0 720 220" role="img" aria-labelledby="fluxo-titulo"><title id="fluxo-titulo">Esquema: navegador acessa o domínio com HTTPS; Caddy encaminha para site e API; API usa PostgreSQL e arquivos privados</title><rect width="720" height="220" rx="14" fill="#eff5fb"/><g font-family="Segoe UI,Arial" font-size="14" fill="#142c47" text-anchor="middle"><rect x="18" y="78" width="135" height="66" rx="10" fill="white" stroke="#bfcedd"/><text x="85" y="106">Cliente</text><text x="85" y="126">Celular / computador</text><path d="M158 111h38m-8-7 8 7-8 7" fill="none" stroke="#0b6bae" stroke-width="2"/><rect x="202" y="78" width="150" height="66" rx="10" fill="#163b63"/><text x="277" y="105" fill="white">Domínio + HTTPS</text><text x="277" y="126" fill="#c4e8ff">Caddy · portas 80/443</text><path d="M357 111h36m-8-7 8 7-8 7" fill="none" stroke="#0b6bae" stroke-width="2"/><rect x="400" y="28" width="140" height="65" rx="10" fill="white" stroke="#bfcedd"/><text x="470" y="56">Site · Next.js</text><text x="470" y="76">Porta interna 3000</text><rect x="400" y="126" width="140" height="65" rx="10" fill="white" stroke="#bfcedd"/><text x="470" y="154">API · Django</text><text x="470" y="174">Porta interna 8000</text><path d="M545 157h20" stroke="#0b6bae" stroke-width="2"/><rect x="570" y="126" width="132" height="65" rx="10" fill="#d9eee4"/><text x="636" y="153">PostgreSQL</text><text x="636" y="174">Arquivos + backups</text></g></svg>
+<div class="note">Este roteiro não exige Docker Desktop. A VPS permanece ligada; o computador do cliente não precisa ficar aberto depois da publicação.</div><button type="button" class="action" onclick="window.print()">Imprimir / Salvar como PDF</button></section>
+<section id="arquivo"><div class="eyebrow">ETAPA 02</div><h2>O arquivo que você vai editar</h2>
+<p>Abra <a href="CONFIGURAR-HOSPEDAGEM.env"><strong>CONFIGURAR-HOSPEDAGEM.env</strong></a>, na raiz do projeto, com Bloco de Notas, VS Code ou outro editor de texto simples. As linhas que começam por <code>#</code> explicam cada campo.</p>
+<div class="path">DeliveryHub/
+├── Leia-me-Primeiro.html       ← este manual
+├── CONFIGURAR-HOSPEDAGEM.env   ← modelo explicado, sem senhas reais
+├── backend/                   ← API
+├── frontend/                  ← loja e painel
+└── deploy/                    ← arquivos de publicação</div>
+<p>No servidor, você criará uma cópia chamada <code>.env.production</code> e preencherá <strong>essa cópia</strong>, conforme a etapa 7. Alterar o modelo sozinho não muda o site.</p>
+<div class="warn">Salve em UTF-8 como texto simples, sem adicionar <code>.txt</code> ao nome. O arquivo preenchido contém segredos: não publique nem compartilhe junto de um pacote público de instalação.</div></section>
+<section id="dns"><div class="eyebrow">ETAPA 03</div><h2>Domínio e acesso ao servidor</h2>
+<ol><li>Contrate uma VPS com Ubuntu 24.04 LTS. Anote IP público, usuário SSH e forma de autenticação fornecidos pela hospedagem.</li><li>No painel do domínio, abra <strong>DNS → Adicionar registro</strong>. Para <code>loja.suaempresa.com.br</code>, crie tipo <code>A</code>, nome <code>loja</code>, valor igual ao IP da VPS. Para o domínio principal, o nome geralmente é <code>@</code>.</li><li>Se não usa IPv6, não deixe um registro <code>AAAA</code> apontando para outra máquina. Isso pode impedir o acesso e a emissão do certificado.</li><li>Aguarde o DNS apontar para a VPS. Os nomes dos menus variam conforme o fornecedor.</li></ol>
+<h3>Abrir o terminal no Windows</h3><p>Menu Iniciar → digite <strong>PowerShell</strong>. Substitua os campos do exemplo pelos dados da hospedagem:</p>
+<div class="code"><pre><code>ssh USUARIO_SSH@IP_DA_VPS</code></pre></div>
+<p>Confira a identificação do servidor conforme a hospedagem antes de aceitar a primeira conexão. Após o login, execute os comandos Linux deste manual <strong>nessa janela SSH</strong>.</p></section>
+<section id="servidor"><div class="eyebrow">ETAPA 04</div><h2>Preparar uma VPS nova</h2>
+<p>Estes comandos são para Ubuntu 24.04. Se já há outro site ou banco na VPS, peça ao técnico para revisar conflitos de portas, usuários e arquivos antes de aplicar o roteiro.</p>
+<h3>Pacotes e usuário do serviço</h3>
+<div class="code"><pre><code>sudo apt update
+sudo apt install -y python3 python3-venv python3-pip postgresql postgresql-contrib curl ca-certificates gnupg xz-utils acl ufw nano tar openssh-client debian-keyring debian-archive-keyring apt-transport-https
+sudo systemctl enable --now postgresql
+sudo adduser --system --group --home /opt/deliveryhub deliveryhub
+sudo install -d -o deliveryhub -g deliveryhub -m 755 /opt/deliveryhub</code></pre></div>
+<h3>Node.js 24 LTS: pacote oficial</h3><p>Copie o bloco inteiro na mesma sessão. Ele seleciona amd64/arm64 e confere o checksum antes de instalar em <code>/usr/local/bin</code>.</p>
+<div class="code"><pre><code>(
+set -euo pipefail
+case "$(dpkg --print-architecture)" in
+  amd64) NODE_ARCH=x64 ;;
+  arm64) NODE_ARCH=arm64 ;;
+  *) echo 'Arquitetura não prevista neste roteiro.' &gt;&amp;2; exit 1 ;;
+esac
+NODE_DIR=$(mktemp -d)
+cd "$NODE_DIR"
+curl -fsSLO https://nodejs.org/dist/latest-v24.x/SHASUMS256.txt
+NODE_FILE=$(awk -v arch="$NODE_ARCH" '$2 ~ ("^node-v24[.].*-linux-" arch "[.]tar[.]xz$") {print $2}' SHASUMS256.txt)
+test -n "$NODE_FILE"
+curl -fsSLO "https://nodejs.org/dist/latest-v24.x/$NODE_FILE"
+awk -v file="$NODE_FILE" '$2 == file' SHASUMS256.txt | sha256sum --check --status
+sudo tar -xJf "$NODE_FILE" -C /usr/local --strip-components=1
+/usr/local/bin/node --version
+/usr/local/bin/npm --version
+)</code></pre></div>
+<h3>Caddy: repositório oficial estável</h3>
+<div class="code"><pre><code>curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/gpg.key | sudo gpg --dearmor -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt | sudo tee /etc/apt/sources.list.d/caddy-stable.list
+sudo chmod o+r /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+sudo chmod o+r /etc/apt/sources.list.d/caddy-stable.list
+sudo apt update
+sudo apt install -y caddy</code></pre></div>
+<h3>Firewall</h3><p>O exemplo considera SSH na porta 22. Se sua VPS usa outra porta SSH, libere a porta correta <strong>antes</strong> de ativar o firewall. No firewall do painel do fornecedor, libere também 80 e 443.</p>
+<div class="code"><pre><code>sudo ufw allow OpenSSH
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+sudo ufw status</code></pre></div>
+<p>Não exponha 5432, 3000 ou 8000 para a internet neste modelo.</p></section>
+<section id="arquivos"><div class="eyebrow">ETAPA 05</div><h2>Enviar uma cópia limpa do projeto</h2>
+<p><strong>No computador Windows</strong>, abra outro PowerShell. Ajuste a primeira linha à pasta onde seu projeto está e substitua os dados do SSH na última linha.</p>
+<div class="code"><pre><code>cd "C:\Projetos\DeliveryHub"
+tar.exe -czf ..\DeliveryHub-Instalacao.tar.gz --exclude=./.local --exclude=./.git --exclude=./.env --exclude=./.env.local --exclude=./.env.production --exclude=./frontend/node_modules --exclude=./frontend/.next --exclude=./frontend/.env.local --exclude=./frontend/.env.production.local --exclude=./frontend/test-results --exclude=./frontend/playwright-report --exclude=./backend/.venv --exclude=./backend/media --exclude=./backend/private --exclude=./backend/private-documents --exclude=./backend/staticfiles --exclude=__pycache__ -C . .
+scp ..\DeliveryHub-Instalacao.tar.gz USUARIO_SSH@IP_DA_VPS:/tmp/DeliveryHub-Instalacao.tar.gz</code></pre></div>
+<p>O pacote exclui dados privados conhecidos e dependências locais. Se você guardou segredos em outros arquivos, retire esses arquivos do pacote antes de compartilhar. Os dados de uma loja existente são transferidos separadamente na etapa 12.</p>
+<h3>Na VPS: extrair na pasta padrão</h3>
+<div class="code"><pre><code>sudo -u deliveryhub tar -xzf /tmp/DeliveryHub-Instalacao.tar.gz -C /opt/deliveryhub
+ls /opt/deliveryhub</code></pre></div>
+<p>Você deve encontrar backend, frontend, deploy e o modelo de configuração diretamente nessa pasta. Não deixe uma pasta DeliveryHub dentro de outra.</p></section>
+<section id="banco"><div class="eyebrow">ETAPA 06</div><h2>Criar o banco PostgreSQL</h2>
+<p>Na VPS, crie um usuário exclusivo. O primeiro comando pede uma senha sem mostrá-la na tela. Guarde a senha: você vai repeti-la no campo <code>POSTGRES_PASSWORD</code>.</p>
+<div class="code"><pre><code>sudo -u postgres createuser --pwprompt deliveryhub
+sudo -u postgres createdb --owner=deliveryhub deliveryhub
+sudo -u postgres psql -c "\l deliveryhub"</code></pre></div>
+<p>O usuário deliveryhub não precisa ser superusuário do PostgreSQL. Se aparecer “already exists”, confira se esses nomes pertencem à instalação correta. Não apague um banco para resolver essa mensagem.</p></section>
+<section id="config"><div class="eyebrow">ETAPA 07</div><h2>Preencher domínio, senha e chave</h2>
+<p>Entre numa sessão do usuário de serviço. Faça esta etapa e a próxima nessa sessão:</p>
+<div class="code"><pre><code>sudo -u deliveryhub -H /bin/bash
+cd /opt/deliveryhub
+cp CONFIGURAR-HOSPEDAGEM.env .env.production
+chmod 600 .env.production
+python3 -c "import secrets; print(secrets.token_urlsafe(64))"
+nano .env.production</code></pre></div>
+<p>O comando Python mostra uma chave nova. Copie-a para <code>DJANGO_SECRET_KEY</code>. Ela não é a senha do administrador. Em uma migração, preserve a chave anterior em vez de gerar outra. No Nano: <kbd>Ctrl + O</kbd>, <kbd>Enter</kbd> para salvar; <kbd>Ctrl + X</kbd> para sair.</p>
+<div class="table"><table><tr><th>Campo</th><th>O que colocar</th></tr><tr><td><code>DJANGO_ALLOWED_HOSTS</code></td><td>Somente o domínio, como <code>loja.suaempresa.com.br</code>.</td></tr><tr><td><code>FRONTEND_URL</code>, <code>CORS_ALLOWED_ORIGINS</code>, <code>CSRF_TRUSTED_ORIGINS</code></td><td><code>https://loja.suaempresa.com.br</code>, sem barra final.</td></tr><tr><td><code>NEXT_PUBLIC_API_URL</code></td><td><code>https://loja.suaempresa.com.br/api/v1</code>.</td></tr><tr><td><code>DELIVERYHUB_DOMAIN</code></td><td>O mesmo domínio, sem https://. Será aplicado ao Caddy.</td></tr><tr><td><code>DJANGO_SECRET_KEY</code></td><td>A chave gerada, entre aspas simples. Não deixe o texto de exemplo.</td></tr><tr><td><code>POSTGRES_PASSWORD</code></td><td>A senha do usuário deliveryhub criada no PostgreSQL. Não é a senha SSH.</td></tr><tr><td><code>MFA_ENCRYPTION_KEY</code> e <code>EMAIL_ENCRYPTION_KEY</code></td><td>Podem ficar vazias numa instalação nova. Numa migração, preserve os valores antigos e a chave principal.</td></tr><tr><td>Demais campos</td><td>Mantenha os valores do modelo para seguir este roteiro. A cópia externa é configurada na etapa 13.</td></tr></table></div>
+<div class="note">Use uma loja por instalação/banco, com configuração e chaves próprias. Não distribua o arquivo preenchido de uma loja para outra.</div></section>
+<section id="instalar"><div class="eyebrow">ETAPA 08</div><h2>Instalar dependências e compilar</h2>
+<p>Ainda como usuário deliveryhub:</p>
+<div class="code"><pre><code>cd /opt/deliveryhub
+bash deploy/preparar-producao.sh</code></pre></div>
+<p>O processo instala dependências Python, verifica configurações, prepara tabelas e permissões, cria a estrutura pública de arquivos, ativa o backup diário e compila o site. Aguarde a mensagem de preparação concluída; o primeiro build pode levar alguns minutos.</p>
+<p>Se um valor obrigatório ficou como exemplo, o comando para e pede a correção. Corrija o arquivo e execute novamente. Não avance com uma falha sem explicação.</p>
+<p>Ao terminar, volte ao usuário administrativo do SSH:</p><div class="code"><pre><code>exit</code></pre></div>
+<div class="warn">Este preparo é voltado à instalação. Atualizações de uma loja operando exigem backup e manutenção planejada. Preserve a configuração e os dados antes de substituir arquivos ou aplicar migrações.</div></section>
+<section id="servicos"><div class="eyebrow">ETAPA 09</div><h2>Serviços que ficam ligados</h2>
+<p>De volta ao usuário administrativo da VPS:</p>
+<div class="code"><pre><code>sudo cp /opt/deliveryhub/deploy/deliveryhub-*.service /etc/systemd/system/
+sudo cp /opt/deliveryhub/deploy/deliveryhub-monitor.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now deliveryhub-api deliveryhub-web deliveryhub-backup deliveryhub-monitor.timer
+sudo systemctl status deliveryhub-api deliveryhub-web deliveryhub-backup --no-pager</code></pre></div>
+<p>API, site e agendador devem aparecer como <strong>active (running)</strong>. O monitor é uma verificação periódica: seu serviço termina depois de executar; quem deve permanecer agendado é o <code>deliveryhub-monitor.timer</code>.</p>
+<div class="table"><table><tr><th>Serviço</th><th>Função</th></tr><tr><td>deliveryhub-api</td><td>Recebe pedidos, autentica usuários e grava os dados.</td></tr><tr><td>deliveryhub-web</td><td>Exibe loja e painel administrativo.</td></tr><tr><td>deliveryhub-backup</td><td>Confere o horário das cópias automáticas.</td></tr><tr><td>deliveryhub-monitor.timer</td><td>Confere operação e cópia externa a cada cinco minutos.</td></tr></table></div>
+<p>Eles iniciam com a VPS e têm reinício após falhas. Isso não liga uma VPS desligada no painel do fornecedor.</p></section>
+<section id="https"><div class="eyebrow">ETAPA 10</div><h2>Domínio e cadeado HTTPS</h2>
+<p>O Caddy deve ler imagens públicas e arquivos estáticos, enquanto as pastas privadas permanecem restritas. Os comandos concedem passagem pelos diretórios necessários e leitura somente dos públicos:</p>
+<div class="code"><pre><code>sudo setfacl -m u:caddy:--x /opt/deliveryhub /opt/deliveryhub/backend
+sudo setfacl -R -m u:caddy:rX /opt/deliveryhub/backend/media /opt/deliveryhub/backend/staticfiles
+sudo find /opt/deliveryhub/backend/media /opt/deliveryhub/backend/staticfiles -type d -exec setfacl -m d:u:caddy:rX {} +
+sudo cp /opt/deliveryhub/deploy/Caddyfile /etc/caddy/Caddyfile
+sudo mkdir -p /etc/systemd/system/caddy.service.d
+sudo -u deliveryhub /opt/deliveryhub/backend/.venv/bin/python /opt/deliveryhub/deploy/configurar-dominio.py</code></pre></div>
+<p>O último comando deve mostrar <code>[Service]</code> e uma linha com o domínio escolhido. Se der erro, corrija <code>DELIVERYHUB_DOMAIN</code> antes de prosseguir. Grave o resultado no serviço sem copiar as demais senhas:</p>
+<div class="code"><pre><code>sudo -u deliveryhub /opt/deliveryhub/backend/.venv/bin/python /opt/deliveryhub/deploy/configurar-dominio.py &gt; /tmp/deliveryhub-caddy-domain.conf
+sudo install -m 644 /tmp/deliveryhub-caddy-domain.conf /etc/systemd/system/caddy.service.d/deliveryhub-domain.conf
+sudo systemctl daemon-reload
+sudo systemctl restart caddy
+sudo systemctl status caddy --no-pager</code></pre></div>
+<p>Abra <code>https://SEU_DOMINIO</code>. Com DNS correto e portas 80/443 acessíveis, o Caddy obtém e renova o certificado. Não ignore um aviso de certificado inválido para entregar a loja.</p>
+<h3>Conferir o estado geral</h3><div class="code"><pre><code>curl --fail https://SEU_DOMINIO/api/v1/saude/</code></pre></div>
+<p>Substitua SEU_DOMINIO pelo endereço preenchido. O esperado é <code>{"status":"ok"}</code>. HTTP 503 precisa ser investigado na etapa 15.</p>
+<div class="note">Mudou o domínio depois? Atualize as URLs em .env.production, recompile o frontend, gere novamente o arquivo de domínio do Caddy e reinicie os serviços. Só editar o arquivo não muda os valores incorporados no build do navegador.</div></section>
+<section id="painel"><div class="eyebrow">ETAPA 11</div><h2>Primeiro administrador e ajustes da loja</h2>
+<ol><li>Acesse <code>https://SEU_DOMINIO/admin</code>. Numa instalação vazia, o sistema oferece o cadastro do primeiro administrador.</li><li>Cadastre nome, empresa, e-mail e senha exclusiva. Essa senha é diferente da chave do sistema, do banco e do SSH.</li><li>Na etapa de e-mail, informe o Gmail remetente e a senha de aplicativo do Google. Há um link de ajuda no formulário. Também é possível configurar depois em <strong>Configurações → E-mail</strong>.</li><li>Em <strong>Dados da Empresa</strong> e <strong>Identidade Visual</strong>, confira nome, logo e favicon.</li><li>Em <strong>Horário de Funcionamento</strong>, marque os dias e horários e o controle automático conforme a operação real.</li><li>Em <strong>Entrega</strong>, marque as cidades, informe o frete e os CEPs não atendidos. Sem cidade habilitada, a entrega não é oferecida.</li><li>Em <strong>Formas de Pagamento</strong>, cadastre a chave PIX e confira o recebedor.</li><li>Cadastre produtos, preços e estoque. Confira depois a loja como cliente.</li></ol>
+<div class="note">A recuperação vai para o e-mail cadastrado em cada conta de cliente ou administrador. O remetente é a conta autorizada da empresa; destinatários podem usar outros provedores. Não se configura uma senha de aplicativo para cada destinatário.</div>
+<p>O PIX atual exige conferência manual do recebimento. Uma imagem de comprovante não confirma sozinha a entrada do dinheiro na conta.</p></section>
+<section id="migracao"><div class="eyebrow">ETAPA 12</div><h2>Transferir uma loja que já tem dados</h2>
+<p>Se é uma instalação nova, siga para a etapa 13.</p><ol><li>Combine manutenção e suspenda novos pedidos e alterações durante a cópia final.</li><li>Na instalação antiga: <strong>Configurações → Backup → Criar Backup Agora → Download</strong>. Use ZIP recente para incluir dados, imagens e anexos. JSON antigo inclui só dados.</li><li>Guarde de forma privada a chave principal e as chaves de criptografia antigas. Preserve os valores em .env.production do destino antes de usar contas com autenticador.</li><li>Prepare um destino compatível. No painel novo: <strong>Configurações → Backup → Restaurar Backup</strong>. Selecione o arquivo e digite a confirmação solicitada.</li><li>A restauração encerra sessões antigas; entre novamente com uma conta do backup. Reautorize o Gmail no destino.</li><li>Confira pedidos, clientes, preços, estoque, logo, anexos, frete, horários e pagamentos antes de direcionar clientes à nova loja.</li></ol>
+<div class="warn">Use um destino novo e compatível. A restauração reaplica registros e não apaga automaticamente registros adicionais já existentes no destino. O painel aceita até 250 MB e o pacote até 2 GB descompactados; volumes maiores exigem migração planejada com um técnico.</div></section>
+<section id="backup"><div class="eyebrow">ETAPA 13</div><h2>Rotina depois da instalação</h2>
+<h3>Backups</h3><p>O preparo ativa cópias diárias às <strong>03h, no fuso de São Paulo</strong>, mantendo as 14 automáticas mais recentes. Ajuste em <strong>Configurações → Backup</strong> se a loja funciona nesse horário. As manuais não entram nessa limpeza.</p>
+<p>O ZIP inclui dados e uploads. Não inclui código, dependências, variáveis de ambiente ou autorização SMTP. Guarde a configuração preenchida em local privado separado.</p>
+<h3>Cópia fora da VPS</h3><p>Primeiro conecte um armazenamento externo privado com o fornecedor. Depois preencha <code>BACKUP_EXTERNAL_ROOT</code> com a pasta existente, como <code>/mnt/backup-externo/deliveryhub</code>. Digitar um caminho não conecta uma nuvem. Outra pasta no mesmo disco não protege contra perda da VPS.</p>
+<div class="code"><pre><code>sudo -u deliveryhub -H /bin/bash
+cd /opt/deliveryhub
+set -a
+source .env.production
+set +a
+backend/.venv/bin/python backend/manage.py copiar_backups_externos
+exit</code></pre></div>
+<p>O timer tenta copiar a cada cinco minutos quando há destino configurado. Ele transfere até 14 cópias recentes, verifica integridade e não apaga arquivos antigos externos. Confira montagem, permissões e espaço livre.</p>
+<h3>Alertas e verificações</h3><p>Cadastre <code>https://SEU_DOMINIO/api/v1/saude/</code> num monitor externo e escolha o contato que receberá avisos. O log local não envia alertas a ninguém nem substitui um monitor fora da VPS.</p>
+<div class="code"><pre><code>sudo systemctl list-timers deliveryhub-monitor.timer
+sudo journalctl -u deliveryhub-monitor.service -n 50 --no-pager
+sudo journalctl -u deliveryhub-api -n 50 --no-pager</code></pre></div>
+<h3>Reiniciar depois de alterar a configuração</h3><div class="code"><pre><code>sudo systemctl restart deliveryhub-api deliveryhub-web deliveryhub-backup
+sudo systemctl status deliveryhub-api deliveryhub-web deliveryhub-backup --no-pager</code></pre></div>
+<p>URLs públicas exigem novo build antes do reinício. Atualizações de código devem ser testadas em ambiente separado, com backup e planejamento de migrações e retorno à versão anterior.</p></section>
+<section id="windows"><div class="eyebrow">ETAPA 14</div><h2>Uso local no Windows</h2>
+<p><strong>Na máquina já configurada deste projeto</strong>, abra PowerShell na pasta DeliveryHub e execute:</p>
+<div class="code"><pre><code>powershell -ExecutionPolicy Bypass -File .\iniciar-local.ps1</code></pre></div>
+<p>Abra <a href="http://localhost:3000">http://localhost:3000</a>. O script inicia banco local, API, site e agendador. Para iniciar ao entrar no Windows:</p>
+<div class="code"><pre><code>powershell -ExecutionPolicy Bypass -File .\configurar-inicio-automatico.ps1</code></pre></div>
+<p>Para parar sem a tarefa voltar a ligar os serviços:</p>
+<div class="code"><pre><code>powershell -ExecutionPolicy Bypass -File .\configurar-inicio-automatico.ps1 -Remover
+powershell -ExecutionPolicy Bypass -File .\parar-local.ps1</code></pre></div>
+<details><summary>Instalar em um Windows novo, sem dados anteriores</summary>
+<p>Este procedimento é só para uma pasta nova. Não inicialize um banco por cima de <code>.local/postgres</code> de uma instalação existente.</p>
+<ol><li>Instale <strong>Python 3.12</strong>, <strong>Node.js 24 LTS</strong> e <strong>PostgreSQL 18</strong> pelos sites oficiais. Adicione Python e Node ao PATH. O script local espera o PostgreSQL em <code>C:\Program Files\PostgreSQL\18\bin</code>.</li><li>Extraia uma cópia limpa do projeto, abra PowerShell nessa pasta e instale:</li></ol>
+<div class="code"><pre><code>py -3.12 -m venv backend\.venv
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements\dev.txt
+Push-Location frontend
+npm ci
+Pop-Location
+New-Item -ItemType Directory -Force .local
+&amp; 'C:\Program Files\PostgreSQL\18\bin\initdb.exe' -D "$PWD\.local\postgres" -U postgres -W --auth=scram-sha-256 -E UTF8</code></pre></div>
+<p>Guarde a senha de postgres solicitada pelo initdb. Configure a instância exclusiva em 5433 e conecte ao banco:</p>
+<div class="code"><pre><code>Add-Content .local\postgres\postgresql.conf "`nport = 5433`nlisten_addresses = '127.0.0.1'"
+&amp; 'C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe' start -D "$PWD\.local\postgres" -l "$PWD\.local\postgres.log" -w
+&amp; 'C:\Program Files\PostgreSQL\18\bin\psql.exe' -h 127.0.0.1 -p 5433 -U postgres -d postgres</code></pre></div>
+<p>Digite a senha de postgres. Dentro do terminal PostgreSQL, execute uma linha por vez:</p>
+<div class="code"><pre><code>CREATE ROLE deliveryhub LOGIN;
+\password deliveryhub
+CREATE DATABASE deliveryhub OWNER deliveryhub;
+\q</code></pre></div>
+<p>O comando <code>\password</code> pede uma nova senha para deliveryhub. Guarde-a. De volta ao PowerShell, gere a chave e abra o arquivo local:</p>
+<div class="code"><pre><code>backend\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(64))"
+notepad .env.local</code></pre></div>
+<p>Preencha o conteúdo abaixo, substituindo a chave e a senha. Não use os caminhos Linux do modelo de hospedagem nesse arquivo local.</p>
+<div class="code"><pre><code>DJANGO_DEBUG=True
+DJANGO_SECRET_KEY='COLE_A_CHAVE_GERADA'
+POSTGRES_DB=deliveryhub
+POSTGRES_USER=deliveryhub
+POSTGRES_PASSWORD='COLE_A_SENHA_DO_USUARIO_DELIVERYHUB'
+POSTGRES_HOST=127.0.0.1
+POSTGRES_PORT=5433
+DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
+FRONTEND_URL=http://localhost:3000
+CORS_ALLOWED_ORIGINS=http://localhost:3000
+CSRF_TRUSTED_ORIGINS=http://localhost:3000
+MFA_ENCRYPTION_KEY=
+EMAIL_ENCRYPTION_KEY=</code></pre></div>
+<p>Salve com nome exato <code>.env.local</code>, sem .txt. Inicie e ative a rotina de cópias:</p>
+<div class="code"><pre><code>powershell -ExecutionPolicy Bypass -File .\iniciar-local.ps1
+backend\.venv\Scripts\python.exe backend\manage.py ativar_backups --settings=config.settings.local</code></pre></div>
+<p>Abra <code>http://localhost:3000/admin</code> para cadastrar o primeiro administrador. A porta 5433 evita alterar uma instância PostgreSQL existente na porta 5432.</p></details>
+<div class="note">O ambiente local é para desenvolvimento e testes. O início automático depende do usuário conectado e do computador ligado. Use o roteiro de VPS para a hospedagem pública.</div></section>
+<section id="erros"><div class="eyebrow">ETAPA 15</div><h2>Se alguma etapa não funcionar</h2>
+<details><summary>Não consigo conectar por SSH</summary><p>Confira IP, usuário, porta e chave/senha da VPS. Use o console do painel da hospedagem se o firewall bloqueou o acesso.</p></details>
+<details><summary>“Password authentication failed” no PostgreSQL</summary><p>POSTGRES_PASSWORD precisa ter a mesma senha definida para o usuário deliveryhub do banco. Não é a senha SSH. Confira host, porta, nome do banco e usuário.</p></details>
+<details><summary>“Preencha domínio e credenciais reais”</summary><p>Edite <code>/opt/deliveryhub/.env.production</code> e troque os valores de exemplo nas linhas de configuração. Alterar só o modelo original depois de criar a cópia não atualiza o arquivo ativo.</p></details>
+<details><summary>Site mostra 502 ou não abre</summary><p>Confira serviços e logs. Porta ocupada, dependência ausente ou build incompleto podem impedir o início.</p>
+<div class="code"><pre><code>sudo systemctl status deliveryhub-api deliveryhub-web caddy --no-pager
+sudo journalctl -u deliveryhub-web -n 50 --no-pager
+sudo journalctl -u deliveryhub-api -n 50 --no-pager
+sudo journalctl -u caddy -n 50 --no-pager</code></pre></div></details>
+<details><summary>Não apareceu o cadeado HTTPS</summary><p>Confira registros A e AAAA, domínio configurado, portas 80/443 no firewall da VPS e do fornecedor e logs do Caddy. Se já existe outro servidor em 80/443, peça integração ao técnico antes de parar serviços.</p></details>
+<details><summary>Logo e produtos aparecem sem imagem</summary><p>Confira se os uploads foram transferidos e se o usuário caddy tem leitura de media e staticfiles conforme a etapa 10. Não resolva com <code>chmod -R 777</code>: isso também pode expor arquivos privados.</p></details>
+<details><summary>Erro de CSRF ou navegador tentando acessar localhost</summary><p>Confira URLs e origens HTTPS em .env.production. A URL pública da API entra no build: recompile como deliveryhub, com o ambiente carregado, e reinicie:</p>
+<div class="code"><pre><code>sudo -u deliveryhub -H /bin/bash
+cd /opt/deliveryhub
+set -a
+source .env.production
+set +a
+cd frontend
+npm run build
+exit
+sudo systemctl restart deliveryhub-api deliveryhub-web</code></pre></div></details>
+<details><summary>Saúde retorna “atencao” ou HTTP 503</summary><p>Verifique banco, cache, espaço livre, agendador e último backup. Consulte os detalhes no journal do monitor. Um alerta de backup não significa que seja necessário parar a API e impedir pedidos.</p></details>
+<details><summary>Recuperação de senha não chega</summary><p>Confira Configurações → E-mail, endereço cadastrado na conta, spam e autorização do Gmail. Senha de aplicativo é diferente da senha normal do Google. Sem remetente autorizado, o modo console não entrega mensagens reais.</p></details>
+<details><summary>Build termina com “Killed”</summary><p>Pode faltar memória. Confira consumo e logs do sistema; ajuste recursos da VPS antes de repetir. Build interrompido não é instalação concluída.</p></details></section>
+<section id="final"><div class="eyebrow">ETAPA 16</div><h2>Pronto para entregar ao cliente?</h2>
+<p>Confira no domínio final. Marcar os itens organiza o trabalho; não executa os testes automaticamente.</p>
+<label class="check"><input type="checkbox">HTTPS válido e loja acessível no domínio contratado.</label>
+<label class="check"><input type="checkbox">Administrador e cliente entram e saem da conta.</label>
+<label class="check"><input type="checkbox">Recuperação recebida no e-mail cadastrado de ambos.</label>
+<label class="check"><input type="checkbox">Produtos, valores, estoque, nome, logo e favicon conferidos.</label>
+<label class="check"><input type="checkbox">Pedido com retirada concluído e visível no painel.</label>
+<label class="check"><input type="checkbox">Entrega calcula frete e recusa cidade/CEP não atendido.</label>
+<label class="check"><input type="checkbox">PIX mostra recebedor correto, código e QR code; comprovante conferido pela loja.</label>
+<label class="check"><input type="checkbox">Dias e horários de abertura testados.</label>
+<label class="check"><input type="checkbox">Cancelamento e reposição de estoque conferidos.</label>
+<label class="check"><input type="checkbox">Backup baixado e restauração testada em ambiente separado.</label>
+<label class="check"><input type="checkbox">Cópia externa conectada e monitor externo enviando alerta ao responsável.</label>
+<label class="check"><input type="checkbox">Reinício dos serviços e da VPS conferido em uma janela de teste.</label>
+<label class="check"><input type="checkbox">Cliente recebeu acesso, orientação e definição da responsabilidade de manutenção.</label>
+<p id="progress" aria-live="polite">0 de 13 itens conferidos.</p>
+<div class="success"><strong>Entrega acompanhada:</strong> comece com uma loja piloto e observe pedidos, e-mails e logs. Testes locais não comprovam a capacidade de qualquer hospedagem nem substituem a conferência do endereço final.</div>
+<h3>Documentação e fontes oficiais</h3><ul><li><a href="docs/PUBLICACAO.md">Publicação técnica do DeliveryHub</a></li><li><a href="docs/BACKUP-E-SISTEMA.md">Backup e informações do sistema</a></li><li><a href="docs/RECUPERACAO-DE-SENHA.md">Recuperação de senha e envio de e-mail</a></li><li><a href="https://caddyserver.com/docs/install#debian-ubuntu-raspbian">Instalação oficial do Caddy</a></li><li><a href="https://nodejs.org/en/about/previous-releases">Versões e suporte do Node.js</a></li><li><a href="https://www.postgresql.org/docs/current/app-createuser.html">Criação de usuário PostgreSQL</a></li><li><a href="https://ubuntu.com/server/docs/how-to/security/firewalls/">Firewall no Ubuntu Server</a></li><li><a href="https://www.python.org/downloads/">Python</a> e <a href="https://www.postgresql.org/download/windows/">PostgreSQL para Windows</a></li></ul>
+<p>Os links externos exigem internet. O conteúdo, os diagramas, os caminhos e os comandos deste manual funcionam offline.</p></section>
+<footer>DeliveryHub · Manual preparado em 17/10/2026. Roteiro para Ubuntu 24.04 LTS e desenvolvimento local Windows. A publicação precisa ser validada na hospedagem contratada.</footer>
+</article></main>
+<div id="copy-status" role="status" aria-live="polite"></div>
+<script>
+const statusBox=document.getElementById('copy-status');let timer;
+document.querySelectorAll('.code').forEach(block=>{const button=document.createElement('button');button.type='button';button.className='copy';button.textContent='Copiar';button.setAttribute('aria-label','Copiar bloco de comandos');block.prepend(button);button.addEventListener('click',async()=>{const text=block.querySelector('code').textContent;let ok=false;try{await navigator.clipboard.writeText(text);ok=true;}catch{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.left='-9999px';document.body.appendChild(area);area.select();try{ok=document.execCommand('copy');}catch{}area.remove();}statusBox.textContent=ok?'Comando copiado. Revise os campos antes de executar.':'Selecione o comando e copie com Ctrl+C.';statusBox.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>statusBox.classList.remove('show'),3500);});});
+const checks=[...document.querySelectorAll('.check input')];checks.forEach(input=>input.addEventListener('change',()=>{document.getElementById('progress').textContent=checks.filter(c=>c.checked).length+' de '+checks.length+' itens conferidos.';}));
+</script>
+</body></html>

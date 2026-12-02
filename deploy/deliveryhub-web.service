@@ -1,0 +1,20 @@
+[Unit]
+Description=DeliveryHub frontend
+After=network-online.target deliveryhub-api.service
+Wants=network-online.target
+
+[Service]
+User=deliveryhub
+Group=deliveryhub
+WorkingDirectory=/opt/deliveryhub/frontend
+EnvironmentFile=/opt/deliveryhub/.env.production
+Environment=NODE_ENV=production
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/env node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

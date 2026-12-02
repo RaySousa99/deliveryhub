@@ -1,0 +1,15 @@
+[Unit]
+Description=DeliveryHub verificacao operacional
+After=deliveryhub-api.service deliveryhub-backup.service
+
+[Service]
+Type=oneshot
+User=deliveryhub
+Group=deliveryhub
+WorkingDirectory=/opt/deliveryhub/backend
+EnvironmentFile=/opt/deliveryhub/.env.production
+ExecStart=/opt/deliveryhub/backend/.venv/bin/python manage.py verificar_operacao
+ExecStart=/opt/deliveryhub/backend/.venv/bin/python manage.py copiar_backups_externos --opcional
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true

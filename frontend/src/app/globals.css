@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-foreground: #18181b;
+  --color-muted-foreground: #52525b;
+  --color-primary: #b45309;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #dc2626;
+  --color-muted: #f4f4f5;
+  --color-border: #e4e4e7;
+  --color-input: #fafafa;
+}
+
+.dark {
+  --color-background: #09090b;
+  --color-surface: #17171a;
+  --color-foreground: #f4f4f5;
+  --color-muted-foreground: #a1a1aa;
+  --color-primary: #fb923c;
+  --color-primary-foreground: #18181b;
+  --color-secondary: #f87171;
+  --color-muted: #202023;
+  --color-border: #262629;
+}
+
+/* Painel Administrativo — identidade visual própria (graphite + indigo), isolada dos
+   tokens --color-* do site do cliente. Nunca sobrescreve :root/.dark. */
+.admin {
+  --admin-sidebar: #0b0b0f;
+  --admin-sidebar-foreground: #e4e4e7;
+  --admin-sidebar-muted: #a1a1aa;
+  --admin-primary: #4338ca;
+  --admin-primary-foreground: #ffffff;
+  --admin-background: #f4f4f6;
+  --admin-surface: #ffffff;
+  --admin-foreground: #18181b;
+  --admin-muted-foreground: #52525b;
+  --admin-border: #e4e4e7;
+  --admin-muted: #f4f4f5;
+}
+
+.admin.admin-dark {
+  --admin-sidebar: #000000;
+  --admin-sidebar-foreground: #e4e4e7;
+  --admin-sidebar-muted: #a1a1aa;
+  --admin-primary: #818cf8;
+  --admin-primary-foreground: #0b0b0f;
+  --admin-background: #0b0b0f;
+  --admin-surface: #17171b;
+  --admin-foreground: #e4e4e7;
+  --admin-muted-foreground: #a1a1aa;
+  --admin-border: #27272a;
+  --admin-muted: #202023;
+}
+
+.admin {
+  background: var(--admin-background);
+  color: var(--admin-foreground);
+}
+
+* {
+  border-color: var(--color-border);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+@layer utilities {
+  .shadow-soft {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.03),
+      0 8px 24px -8px rgba(0, 0, 0, 0.08);
+  }
+  .dark .shadow-soft {
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.2),
+      0 8px 24px -8px rgba(0, 0, 0, 0.5);
+  }
+  .shadow-soft-lg {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.04),
+      0 16px 40px -12px rgba(0, 0, 0, 0.14);
+  }
+  .dark .shadow-soft-lg {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.25),
+      0 16px 40px -12px rgba(0, 0, 0, 0.6);
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .animate-bell-ring {
+    transform-origin: top center;
+    animation: bell-ring 0.6s ease-in-out;
+  }
+}
+
+@keyframes bell-ring {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(18deg);
+  }
+  30% {
+    transform: rotate(-16deg);
+  }
+  45% {
+    transform: rotate(12deg);
+  }
+  60% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+/* Impressão de relatórios do painel admin — esconde a navegação (sidebar/header) e
+   imprime só o conteúdo da página, ver components/admin/shared/botao-imprimir.tsx. */
+@media print {
+  .admin-print-hide {
+    display: none !important;
+  }
+}
+
+.bg-primary.text-white { color: var(--color-primary-foreground); }
+.admin .bg-admin-primary.text-white { color: var(--admin-primary-foreground); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

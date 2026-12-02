@@ -1,0 +1,9 @@
+{% extends "admin/login.html" %}
+{% block content %}
+<form method="post" action="{{ app_path }}" id="login-form">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="submit-row"><input type="submit" value="Entrar"></div>
+</form>
+{% endblock %}
